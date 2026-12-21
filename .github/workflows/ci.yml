@@ -48,3 +48,16 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_COMMENTS: false
+
+  semgrep:
+    name: Static Application Security Testing
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep:1.190.0
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Run Semgrep SAST
+        run: semgrep scan --config auto app/
