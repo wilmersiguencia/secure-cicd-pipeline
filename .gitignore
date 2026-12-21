@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local environment and secrets
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Operating system
+.DS_Store
+
+# Local security reports
+reports/
