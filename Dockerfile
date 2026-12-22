@@ -1,5 +1,7 @@
+FROM python:3.14-alpine
 
-FROM python:3.14-slim
+# Update base system packages
+RUN apk upgrade --no-cache
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -8,8 +10,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 # Create an unprivileged user
-RUN addgroup --system --gid 10001 app \
-    && adduser --system --uid 10001 --ingroup app app
+RUN addgroup -S -g 10001 app \
+    && adduser -S -u 10001 -G app app
 
 # Install dependencies
 COPY requirements.txt .
